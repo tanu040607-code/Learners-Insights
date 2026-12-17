@@ -11,26 +11,26 @@ CREATE TABLE classes (
 -- Students Table
 CREATE TABLE students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    roll_no VARCHAR(20) NOT NULL,
+    roll_no VARCHAR(20) NOT NULL UNIQUE,
     full_name VARCHAR(50) NOT NULL,
     class_id INTEGER NOT NULL,
     FOREIGN KEY (class_id)
-        REFERENCES classes(id),
+        REFERENCES classes(id)
 );
 
 -- Subject Table
 CREATE TABLE subjects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(50) NOT NULL
+    name VARCHAR(50) NOT NULL UNIQUE
 );
 
 -- Topics Table
 CREATE TABLE topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     subject_id INTEGER NOT NULL,
-    name VARCHAR(50) NOT NULL,
+    name VARCHAR(50) NOT NULL UNIQUE,
     FOREIGN KEY (subject_id)
-        REFERENCES subjects(id),
+        REFERENCES subjects(id)
 );
 
 -- Assessments Table
@@ -42,7 +42,8 @@ CREATE TABLE assessments (
     title VARCHAR(50) NOT NULL,
     type VARCHAR(20) NOT NULL
         CHECK (type IN ('quiz', 'unit test', 'exam')),
-    held_on DATE NOT NULL,
+    held_on DATE NOT NULL
+        CHECK(held_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
     max_marks INTEGER NOT NULL
         CHECK (max_marks > 0),
 
@@ -61,7 +62,7 @@ CREATE TABLE scores (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     student_id INTEGER NOT NULL,
     assessment_id INTEGER NOT NULL,
-    marks_obtained INTEGER DEFAULT NULL,
+    marks_obtained REAL DEFAULT NULL,
 
     FOREIGN KEY (student_id)
         REFERENCES students(id),
