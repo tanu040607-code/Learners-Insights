@@ -1,5 +1,6 @@
 PRAGMA foreign_keys = ON;
 
+
 -- Class Table
 CREATE TABLE classes (
     id INTEGER PRIMARY KEY  AUTOINCREMENT,
@@ -76,7 +77,7 @@ CREATE TABLE scores (
     )
 );
 
--- Ensure marks do not exceed assessment maximum
+-- Ensure marks_obtained do not exceed maximum marks 
 CREATE TRIGGER IF NOT EXISTS check_score_insert
 BEFORE INSERT ON scores
 WHEN NEW.marks_obtained IS NOT NULL
