@@ -1,46 +1,39 @@
--- Enable foreign key checking
 PRAGMA foreign_keys = ON;
 
--- 1. CLASSES TABLE
-CREATE TABLE IF NOT EXISTS classes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+-- Class Table
+CREATE TABLE classes (
+    id INTEGER PRIMARY KEY  AUTOINCREMENT,
     name VARCHAR(50) NOT NULL,
     teacher_name VARCHAR(50) NOT NULL
 );
 
--- 2. STUDENTS TABLE
-CREATE TABLE IF NOT EXISTS students (
+-- Students Table
+CREATE TABLE students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     roll_no VARCHAR(20) NOT NULL,
     full_name VARCHAR(50) NOT NULL,
     class_id INTEGER NOT NULL,
-
     FOREIGN KEY (class_id)
         REFERENCES classes(id),
-
-    UNIQUE (class_id, roll_no)
 );
 
--- 3. SUBJECTS TABLE
-CREATE TABLE IF NOT EXISTS subjects (
+-- Subject Table
+CREATE TABLE subjects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(50) NOT NULL UNIQUE
+    name VARCHAR(50) NOT NULL
 );
 
--- 4. TOPICS TABLE
-CREATE TABLE IF NOT EXISTS topics (
+-- Topics Table
+CREATE TABLE topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     subject_id INTEGER NOT NULL,
     name VARCHAR(50) NOT NULL,
-
     FOREIGN KEY (subject_id)
         REFERENCES subjects(id),
-
-    UNIQUE (subject_id, name)
 );
 
--- 5. ASSESSMENTS TABLE
-CREATE TABLE IF NOT EXISTS assessments (
+-- Assessments Table
+CREATE TABLE assessments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     class_id INTEGER NOT NULL,
     subject_id INTEGER NOT NULL,
@@ -49,7 +42,7 @@ CREATE TABLE IF NOT EXISTS assessments (
     type VARCHAR(20) NOT NULL
         CHECK (type IN ('quiz', 'unit test', 'exam')),
     held_on DATE NOT NULL,
-    max_marks REAL NOT NULL
+    max_marks INTEGER NOT NULL
         CHECK (max_marks > 0),
 
     FOREIGN KEY (class_id)
@@ -62,12 +55,12 @@ CREATE TABLE IF NOT EXISTS assessments (
         REFERENCES topics(id)
 );
 
--- 6. SCORES TABLE
-CREATE TABLE IF NOT EXISTS scores (
+--Score Table
+CREATE TABLE scores (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     student_id INTEGER NOT NULL,
     assessment_id INTEGER NOT NULL,
-    marks_obtained REAL DEFAULT NULL,
+    marks_obtained INTEGER DEFAULT NULL,
 
     FOREIGN KEY (student_id)
         REFERENCES students(id),
