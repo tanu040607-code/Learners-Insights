@@ -1,0 +1,6 @@
+classes – Stores class details.
+students – Stores student details.
+subjects – Stores subject details.
+topics – Stores topics under each subject.
+assessments – Stores quizzes, tests and exams.
+.exit
