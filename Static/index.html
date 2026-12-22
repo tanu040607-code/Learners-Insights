@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learner Insights</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>Learner Insights</h1>
+        <label for="class-select">Class</label>
+        <select id="class-select"></select>
+    </header>
+    <main>
+        <section id="summary-panel" class="panel wide" data-state="loading">
+            <p class="state loading">Loading…</p>
+            <p class="state error">Couldn't load the summary. <button class="retry">Retry</button></p>
+            <div class="content cards" id="summary"></div>
+        </section>
+
+        <section id="trend-panel" class="panel wide" data-state="loading">
+            <h2>Class average over time</h2>
+            <p class="state loading">Loading…</p>
+            <p class="state empty">No assessments yet.</p>
+            <p class="state error">Couldn't load the trend data. <button class="retry">Retry</button></p>
+            <div class="content chart-box"><canvas id="trend-chart"></canvas></div>
+        </section>
+
+        <section id="topics-panel" class="panel" data-state="loading">
+            <h2>Topics</h2>
+            <p class="state loading">Loading…</p>
+            <p class="state empty">No topics yet.</p>
+            <p class="state error">Couldn't load the topics. <button class="retry">Retry</button></p>
+            <div class="content cards" id="subject-filter">
+                <canvas id="topic-chart"></canvas>
+            </div>
+        </section>
+
+        <section id="distribution-panel" class="panel" data-state="loading">
+            <h2>Score distribution</h2>
+            <p class="state loading">Loading…</p>
+            <p class="state empty">No assessments yet.</p>
+            <p class="state error">Couldn't load the distribution data. <button class="retry">Retry</button></p>
+            <div class="content chart-box"><canvas id="distribution-chart"></canvas></div>
+        </section>
+
+        <section id="risk-panel" class="panel" data-state="loading">
+            <h2>Students at risk</h2>
+            <p class="state loading">Loading…</p>
+            <p class="state empty">No at-risk learners.</p>
+            <p class="state error">Couldn't load the at-risk learners. <button class="retry">Retry</button></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Name</th>
+                        <th>Average score</th>
+                        <th>Why flagged</th>
+                    </tr>
+                </thead>
+                <tbody id="risk-rows"></tbody>
+            </table>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
