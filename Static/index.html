@@ -15,7 +15,7 @@
     <main>
         <section id="summary-panel" class="panel wide" data-state="loading">
             <p class="state loading">Loading…</p>
-            <p class="state error">Couldn't load the summary. <button class="retry">Retry</button></p>
+            <p class="state error">Couldn't load the summary. <button class="retry" data-retry="summary">Retry</button></p>
             <div class="content cards" id="summary"></div>
         </section>
 
@@ -23,7 +23,7 @@
             <h2>Class average over time</h2>
             <p class="state loading">Loading…</p>
             <p class="state empty">No assessments yet.</p>
-            <p class="state error">Couldn't load the trend data. <button class="retry">Retry</button></p>
+            <p class="state error">Couldn't load the trend data. <button class="retry" data-retry="trend">Retry</button></p>
             <div class="content chart-box"><canvas id="trend-chart"></canvas></div>
         </section>
 
@@ -31,7 +31,7 @@
             <h2>Topics</h2>
             <p class="state loading">Loading…</p>
             <p class="state empty">No topics yet.</p>
-            <p class="state error">Couldn't load the topics. <button class="retry">Retry</button></p>
+            <p class="state error">Couldn't load the topics. <button class="retry" data-retry="topics">Retry</button></p>
             <div class="content cards" id="subject-filter">
                 <canvas id="topic-chart"></canvas>
             </div>
@@ -41,7 +41,7 @@
             <h2>Score distribution</h2>
             <p class="state loading">Loading…</p>
             <p class="state empty">No assessments yet.</p>
-            <p class="state error">Couldn't load the distribution data. <button class="retry">Retry</button></p>
+            <p class="state error">Couldn't load the distribution data. <button class="retry" data-retry="distribution">Retry</button></p>
             <div class="content chart-box"><canvas id="distribution-chart"></canvas></div>
         </section>
 
@@ -49,7 +49,7 @@
             <h2>Students at risk</h2>
             <p class="state loading">Loading…</p>
             <p class="state empty">No at-risk learners.</p>
-            <p class="state error">Couldn't load the at-risk learners. <button class="retry">Retry</button></p>
+            <p class="state error">Couldn't load the at-risk learners. <button class="retry" data-retry="risk">Retry</button></p>
             <table>
                 <thead>
                     <tr>

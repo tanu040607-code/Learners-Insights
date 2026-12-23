@@ -65,3 +65,11 @@ th, td {
 td:nth-child(3) {
     text-align: right;
 }
+
+.panel .state,
+.panel .content { display: none; }
+.panel[data-state="loading"] .loading,
+.panel[data-state="empty"] .empty,
+.panel[data-state="error"] .error,
+.panel[data-state="ready"] .content { display: block; }
+.state { color: var(--muted); padding: 40px 0; text-align: center; }
