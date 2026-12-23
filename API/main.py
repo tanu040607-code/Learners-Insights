@@ -20,6 +20,22 @@ def get_conn():
 app = FastAPI()
 
 
+# API 0: Get all subjects
+@app.get("/subjects")
+def get_subjects():
+    conn = get_conn()
+
+    try:
+        subjects = conn.execute(
+            "SELECT * FROM subjects ORDER BY id"
+        ).fetchall()
+
+        return [dict(row) for row in subjects]
+
+    finally:
+        conn.close()
+
+
 # API 1: Get all classes
 @app.get("/classes")
 def get_classes():

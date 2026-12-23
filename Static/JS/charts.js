@@ -1,19 +1,17 @@
 
 let trendChart = null;
+let topicsChart = null;
 
 export function drawTrend(rows) {
 
-    // Destroy the previous chart
     if (trendChart) trendChart.destroy();
 
-    // Find the lowest average
     const lowest = rows.reduce((min, row) =>
         row.class_average_percentage < min.class_average_percentage
             ? row
             : min
     );
 
-    // Display the trend explanation
     const first = rows[0];
     const latest = rows[rows.length - 1];
 
@@ -25,7 +23,6 @@ export function drawTrend(rows) {
         `The lowest average was ${Math.round(lowest.class_average_percentage)}% ` +
         `in ${lowest.title}.`;
 
-    // Create the chart
     trendChart = new Chart(document.getElementById("trend-chart"), {
         type: "line",
 
@@ -34,13 +31,10 @@ export function drawTrend(rows) {
 
             datasets: [{
                 label: "Class average",
-
                 data: rows.map((r) => r.class_average_percentage),
-
                 borderColor: "#1d1f23",
                 tension: 0.25,
 
-                // Highlight the lowest point
                 pointBackgroundColor: rows.map((r) =>
                     r === lowest ? "#e8590c" : "#1d1f23"
                 ),
@@ -58,6 +52,52 @@ export function drawTrend(rows) {
 
             scales: {
                 y: {
+                    min: 0,
+                    max: 100,
+                    ticks: {
+                        callback: (v) => v + "%"
+                    }
+                }
+            }
+        }
+    });
+}
+
+export function drawTopics(rows) {
+
+    // Destroy the previous chart
+    if (topicsChart) topicsChart.destroy();
+
+    // Create the topics chart
+    topicsChart = new Chart(document.getElementById("topics-chart"), {
+        type: "bar",
+
+        data: {
+            labels: rows.map((r) => r.topic_name),
+
+            datasets: [{
+                label: "Topic average",
+
+                data: rows.map((r) => r.average_percentage),
+
+                // Orange below 60%, grey otherwise
+                backgroundColor: rows.map((r) =>
+                    r.average_percentage < 60 ? "#e8590c" : "#555a62"
+                ),
+            }],
+        },
+
+        options: {
+            indexAxis: "y",
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: { display: false }
+            },
+
+            scales: {
+                x: {
                     min: 0,
                     max: 100,
                     ticks: {

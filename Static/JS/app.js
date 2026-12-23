@@ -1,13 +1,15 @@
 
 import { getJSON } from "./api.js";
 import { loadPanel, formatPct } from "./ui.js";
-import { drawTrend } from "./charts.js";
+import { drawTrend, drawTopics } from "./charts.js";
 
 let currentClassId = null;
+let currentSubjectId = null;
 
 async function init() {
     const select = document.getElementById("class-select");
     const classes = await getJSON("/classes");
+    const subjects = await getJSON("/subjects");
 
     for (const c of classes) {
         const option = document.createElement("option");
@@ -21,12 +23,57 @@ async function init() {
 
     currentClassId = classes[0].id;
 
+    createSubjectButtons(subjects);
+
     select.addEventListener("change", () => {
         currentClassId = Number(select.value);
         loadClass();
     });
 
     loadClass();
+}
+
+function createSubjectButtons(subjects) {
+    const filter = document.getElementById("subject-filter");
+
+    filter.innerHTML = "";
+
+    const allButton = document.createElement("button");
+    allButton.textContent = "All";
+    allButton.dataset.subjectId = "all";
+    allButton.setAttribute("aria-pressed", "true");
+    filter.append(allButton);
+
+    for (const subject of subjects) {
+        const button = document.createElement("button");
+
+        button.textContent = subject.name;
+        button.dataset.subjectId = subject.id;
+        button.setAttribute("aria-pressed", "false");
+
+        filter.append(button);
+    }
+
+    filter.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const subjectId = button.dataset.subjectId;
+
+        currentSubjectId = subjectId === "all"
+            ? null
+            : Number(subjectId);
+
+        filter.querySelectorAll("button").forEach((btn) => {
+            btn.setAttribute(
+                "aria-pressed",
+                btn === button ? "true" : "false"
+            );
+        });
+
+        loadTopics();
+    });
 }
 
 function renderSummary(s) {
@@ -58,6 +105,16 @@ function renderSummary(s) {
     }
 }
 
+function loadTopics() {
+    let url = `/classes/${currentClassId}/topics`;
+
+    if (currentSubjectId !== null) {
+        url += `?subject_id=${currentSubjectId}`;
+    }
+
+    loadPanel("topics-panel", () => getJSON(url), drawTopics);
+}
+
 function loadClass() {
     loadPanel(
         "summary-panel",
@@ -70,6 +127,8 @@ function loadClass() {
         () => getJSON(`/classes/${currentClassId}/trend`),
         drawTrend
     );
+
+    loadTopics();
 }
 
 init();

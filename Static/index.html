@@ -28,15 +28,23 @@
             <div class="content chart-box"><p id="trend-finding"></p><canvas id="trend-chart"></canvas></div>
         </section>
 
-        <section id="topics-panel" class="panel" data-state="loading">
-            <h2>Topics</h2>
-            <p class="state loading">Loading…</p>
-            <p class="state empty">No topics yet.</p>
-            <p class="state error">Couldn't load the topics. <button class="retry" data-retry="topics">Retry</button></p>
-            <div class="content cards" id="subject-filter">
-                <canvas id="topic-chart"></canvas>
-            </div>
-        </section>
+        
+<section id="topics-panel" class="panel" data-state="loading">
+    <h2>Topics</h2>
+    <p class="state loading">Loading…</p>
+    <p class="state empty">No topics yet.</p>
+    <p class="state error">Couldn't load the topics.<button class="retry" data-retry="topics">Retry</button>
+    </p>
+
+    <div class="content">
+        <div id="subject-filter"></div>
+        <p>Orange bars indicate topic averages below 60%.</p>
+        <div class="chart-box">
+            <canvas id="topics-chart"></canvas>
+        </div>
+    </div>
+</section>
+
 
         <section id="distribution-panel" class="panel" data-state="loading">
             <h2>Score distribution</h2>
