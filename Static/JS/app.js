@@ -1,7 +1,7 @@
 
 import { getJSON } from "./api.js";
 import { loadPanel, formatPct } from "./ui.js";
-import { drawTrend, drawTopics } from "./charts.js";
+import { drawTrend, drawTopics, drawDistribution } from "./charts.js";
 
 let currentClassId = null;
 let currentSubjectId = null;
@@ -129,6 +129,12 @@ function loadClass() {
     );
 
     loadTopics();
+
+    loadPanel(
+        "distribution-panel",
+        () => getJSON(`/classes/${currentClassId}/distribution`),
+        drawDistribution
+);
 }
 
 init();

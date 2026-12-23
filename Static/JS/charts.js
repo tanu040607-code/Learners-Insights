@@ -108,3 +108,55 @@ export function drawTopics(rows) {
         }
     });
 }
+
+let distributionChart = null;
+
+export function drawDistribution(rows) {
+
+    if (distributionChart) distributionChart.destroy();
+
+    const bands = ["0-39%", "40-59%", "60-79%", "80-100%"];
+
+    const counts = bands.map((band) => {
+        const found = rows.find((r) => r.score_range === band);
+        return found ? found.student_count : 0;
+    });
+
+    const colors = bands.map((band) =>
+        band === "0-39%" ? "#e8590c" : "#555a62"
+    );
+
+    distributionChart = new Chart(
+        document.getElementById("distribution-chart"),
+        {
+            type: "bar",
+
+            data: {
+                labels: bands,
+
+                datasets: [{
+                    label: "Number of students",
+                    data: counts,
+                    backgroundColor: colors,
+                }],
+            },
+
+            options: {
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: { display: false }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
