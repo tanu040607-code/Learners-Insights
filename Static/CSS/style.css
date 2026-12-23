@@ -1,0 +1,67 @@
+:root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --ink: #1d1f23;
+    --muted: #6b7078;
+    --line: #e1e3e7;
+    --accent: #e8590c;
+    --radius: 12px;
+}
+* {
+    box-sizing: border-box;}
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+.wide {grid-column: 1 / -1;}
+.chart-box {position: relative;height: 280px;}
+@media (max-width: 800px) {
+    main {grid-template-columns: 1fr;}
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+td:nth-child(3) {
+    text-align: right;
+}
