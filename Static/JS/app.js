@@ -1,6 +1,7 @@
 
 import { getJSON } from "./api.js";
 import { loadPanel, formatPct } from "./ui.js";
+import { drawTrend } from "./charts.js";
 
 let currentClassId = null;
 
@@ -62,6 +63,12 @@ function loadClass() {
         "summary-panel",
         () => getJSON(`/classes/${currentClassId}/summary`),
         renderSummary
+    );
+
+    loadPanel(
+        "trend-panel",
+        () => getJSON(`/classes/${currentClassId}/trend`),
+        drawTrend
     );
 }
 
