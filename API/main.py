@@ -426,3 +426,7 @@ def get_at_risk_students(class_id: int):
 
     finally:
         conn.close()
+
+from fastapi.staticfiles import StaticFiles
+# Must come AFTER all API routes, or it will hide them
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
