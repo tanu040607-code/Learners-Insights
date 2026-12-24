@@ -21,38 +21,48 @@
         </section>
 
         <section id="trend-panel" class="panel wide" data-state="loading">
-            <h2>Class average over time</h2>
-            <p class="state loading">Loading…</p>
-            <p class="state empty">No assessments yet.</p>
-            <p class="state error">Couldn't load the trend data. <button class="retry" data-retry="trend">Retry</button></p>
-            <div class="content chart-box"><p id="trend-finding"></p><canvas id="trend-chart"></canvas></div>
-        </section>
+    <h2>Class average over time</h2>
+    <p>Shows how the class average changes across assessments.</p>
+    <p class="state loading">Loading…</p>
+    <p class="state empty">No assessments yet.</p>
+    <p class="state error">Couldn't load the trend data.<button class="retry" data-retry="trend">Retry</button></p>
 
+    <div class="content chart-box">
+        <p id="trend-finding"></p>
+        <canvas id="trend-chart" aria-label="Line chart showing class average percentage across assessments"></canvas>
+    </div>
+</section>
         
 <section id="topics-panel" class="panel" data-state="loading">
     <h2>Topics</h2>
     <p class="state loading">Loading…</p>
     <p class="state empty">No topics yet.</p>
-    <p class="state error">Couldn't load the topics.<button class="retry" data-retry="topics">Retry</button>
+    <p class="state error">
+        Couldn't load the topics.
+        <button class="retry" data-retry="topics">Retry</button>
     </p>
 
     <div class="content">
         <div id="subject-filter"></div>
         <p>Orange bars indicate topic averages below 60%.</p>
         <div class="chart-box">
-            <canvas id="topics-chart"></canvas>
+            <canvas id="topics-chart" aria-label="Bar chart showing average percentages for each topic"></canvas>
         </div>
     </div>
 </section>
 
 
         <section id="distribution-panel" class="panel" data-state="loading">
-            <h2>Score distribution</h2>
-            <p class="state loading">Loading…</p>
-            <p class="state empty">No assessments yet.</p>
-            <p class="state error">Couldn't load the distribution data. <button class="retry" data-retry="distribution">Retry</button></p>
-            <div class="content chart-box"><canvas id="distribution-chart"></canvas></div>
-        </section>
+    <h2>Score distribution</h2>
+    <p>Shows how many students fall into each score percentage range.</p>
+    <p class="state loading">Loading…</p>
+    <p class="state empty">No assessments yet.</p>
+    <p class="state error">Couldn't load the distribution data.<button class="retry" data-retry="distribution">Retry</button></p>
+
+    <div class="content chart-box">
+        <canvas id="distribution-chart" aria-label="Bar chart showing the number of students in each score percentage range"></canvas>
+    </div>
+</section>
 
         <section id="risk-panel" class="panel" data-state="loading">
     <h2>Students at risk</h2>
