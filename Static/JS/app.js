@@ -1,10 +1,12 @@
-
 import { getJSON } from "./api.js";
 import { loadPanel, formatPct } from "./ui.js";
 import { drawTrend, drawTopics, drawDistribution } from "./charts.js";
 
 let currentClassId = null;
 let currentSubjectId = null;
+let riskRows = [];
+let sortAscending = true;
+
 
 async function init() {
     const select = document.getElementById("class-select");
@@ -30,6 +32,18 @@ async function init() {
         loadClass();
     });
 
+    const sortButton = document.getElementById("risk-sort");
+
+    sortButton.addEventListener("click", () => {
+        sortAscending = !sortAscending;
+
+        sortButton.textContent = sortAscending
+            ? "Average ↑"
+            : "Average ↓";
+
+        renderRisk(riskRows);
+    });
+
     loadClass();
 }
 
@@ -46,17 +60,14 @@ function createSubjectButtons(subjects) {
 
     for (const subject of subjects) {
         const button = document.createElement("button");
-
         button.textContent = subject.name;
         button.dataset.subjectId = subject.id;
         button.setAttribute("aria-pressed", "false");
-
         filter.append(button);
     }
 
     filter.addEventListener("click", (event) => {
         const button = event.target.closest("button");
-
         if (!button) return;
 
         const subjectId = button.dataset.subjectId;
@@ -105,6 +116,45 @@ function renderSummary(s) {
     }
 }
 
+function renderRisk(rows) {
+    riskRows = rows;
+
+    const sorted = [...rows].sort((a, b) =>
+        sortAscending
+            ? a.overall_average_percentage - b.overall_average_percentage
+            : b.overall_average_percentage - a.overall_average_percentage
+    );
+
+    const tbody = document.getElementById("risk-rows");
+    tbody.innerHTML = "";
+
+    for (const s of sorted) {
+        const tr = document.createElement("tr");
+
+        for (const value of [
+            s.roll_no,
+            s.full_name,
+            formatPct(s.overall_average_percentage)
+        ]) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+        }
+
+        const reasonCell = document.createElement("td");
+
+        for (const reason of s.reasons) {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = reason;
+            reasonCell.append(chip);
+        }
+
+        tr.append(reasonCell);
+        tbody.append(tr);
+    }
+}
+
 function loadTopics() {
     let url = `/classes/${currentClassId}/topics`;
 
@@ -134,7 +184,13 @@ function loadClass() {
         "distribution-panel",
         () => getJSON(`/classes/${currentClassId}/distribution`),
         drawDistribution
-);
+    );
+
+    loadPanel(
+        "risk-panel",
+        () => getJSON(`/classes/${currentClassId}/at-risk`),
+        renderRisk
+    );
 }
 
 init();

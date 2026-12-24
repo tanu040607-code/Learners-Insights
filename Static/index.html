@@ -55,22 +55,31 @@
         </section>
 
         <section id="risk-panel" class="panel" data-state="loading">
-            <h2>Students at risk</h2>
-            <p class="state loading">Loading…</p>
-            <p class="state empty">No at-risk learners.</p>
-            <p class="state error">Couldn't load the at-risk learners. <button class="retry" data-retry="risk">Retry</button></p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Roll Number</th>
-                        <th>Name</th>
-                        <th>Average score</th>
-                        <th>Why flagged</th>
-                    </tr>
-                </thead>
-                <tbody id="risk-rows"></tbody>
-            </table>
-        </section>
+    <h2>Students at risk</h2>
+
+    <p class="state loading">Loading…</p>
+
+    <p class="state empty">No students flagged in this class.</p>
+
+    <p class="state error">
+        Couldn't load the at-risk learners.
+        <button class="retry" data-retry="risk">Retry</button>
+    </p>
+
+    <div class="content">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th><button id="risk-sort">Average ↑</button></th>
+                    <th>Why flagged</th>
+                </tr>
+            </thead>
+            <tbody id="risk-rows"></tbody>
+        </table>
+    </div>
+</section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script type="module" src="js/app.js"></script>
