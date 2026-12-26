@@ -60,15 +60,52 @@ What's pending:
 About API's, and did
 
 Module 1 – Be the client: APIs in the browser
-So I got to know that HTTP's are set of rules that helps clients and servers to communicate with each other. components of HTTP, Basic Asspects Of HTTP,HTTP flow ,WHy we use JSON, Structure Of JSON , How to access JSON, JSON syntax ,JSON.parce(), JSON.stringify()
+
+HTTP fundamentals and communication between clients and servers.
+Components of HTTP requests and responses.
+Basic aspects and flow of HTTP.
+Why APIs use JSON.
+Structure and syntax of JSON.
+Accessing JSON data.
+JSON.parse() and JSON.stringify().
+Understanding API URLs, path parameters and query parameters.
 
 Module 2 – HTTP methods with Postman
-HTTP request methods (GET,POST,PUT,PATCH,DELETE etc),HTTP Response Code
+
+HTTP request methods:
+GET
+POST
+PUT
+PATCH
+DELETE
+
+Understanding HTTP response status codes.
+
+Common status codes:
+200 – OK
+201 – Created
+400 – Bad Request
+404 – Not Found
+422 – Unprocessable Entity
+500 – Internal Server Error
+
+Introduction to testing APIs using Postman.
+
 
 Module 3 – Call an API from code
-Request Library in Python and its significance , Asynchronous and synchronous concept in JS, Fetch API
+Python Requests library and its significance.
+Synchronous and asynchronous programming in JavaScript.
+Fetch API.
+Making API requests from code.
+Understanding loading and error handling while fetching data.
 
 Module 4 – Build your first API with FastAPI
-
+Introduction to FastAPI.
+Running an API using Uvicorn.
+Exploring API documentation through Swagger UI (/docs).
+Path parameters and query parameters.
+Request bodies and Pydantic models.
+Handling errors using HTTPException.
+Understanding 404 and 422 responses.
 
 Module 5 – Connect the API to SQLite

@@ -8,6 +8,7 @@ let riskRows = [];
 let sortAscending = true;
 
 
+
 async function init() {
     const select = document.getElementById("class-select");
     const classes = await getJSON("/classes");
@@ -26,12 +27,21 @@ async function init() {
     currentClassId = classes[0].id;
 
     createSubjectButtons(subjects);
+    setupClassSelection(select);
+    setupRiskSorting();
+    setupRetryButtons();
 
+    loadClass();
+}
+
+function setupClassSelection(select) {
     select.addEventListener("change", () => {
         currentClassId = Number(select.value);
         loadClass();
     });
+}
 
+function setupRiskSorting() {
     const sortButton = document.getElementById("risk-sort");
 
     sortButton.addEventListener("click", () => {
@@ -43,14 +53,34 @@ async function init() {
 
         renderRisk(riskRows);
     });
+}
 
-    loadClass();
+function retryPanel(panel) {
+    if (panel === "summary") {
+        loadPanel("summary-panel", () => getJSON(`/classes/${currentClassId}/summary`), renderSummary);
+    } else if (panel === "trend") {
+        loadPanel("trend-panel", () => getJSON(`/classes/${currentClassId}/trend`), drawTrend);
+    } else if (panel === "topics") {
+        loadTopics();
+    } else if (panel === "distribution") {
+        loadPanel("distribution-panel", () => getJSON(`/classes/${currentClassId}/distribution`), drawDistribution);
+    } else if (panel === "risk") {
+        loadPanel("risk-panel", () => getJSON(`/classes/${currentClassId}/at-risk`), renderRisk);
+    }
+}
+
+function setupRetryButtons() {
+    document.querySelectorAll("[data-retry]").forEach((button) => {
+        button.addEventListener("click", () => {
+            retryPanel(button.dataset.retry);
+        });
+    });
 }
 
 function createSubjectButtons(subjects) {
     const filter = document.getElementById("subject-filter");
 
-    filter.innerHTML = "";
+    filter.replaceChildren(); 
 
     const allButton = document.createElement("button");
     allButton.textContent = "All";
@@ -99,7 +129,7 @@ function renderSummary(s) {
     ];
 
     const box = document.getElementById("summary");
-    box.innerHTML = "";
+    box.replaceChildren();
 
     for (const [label, value] of cards) {
         const card = document.createElement("div");
@@ -116,17 +146,22 @@ function renderSummary(s) {
     }
 }
 
-function renderRisk(rows) {
-    riskRows = rows;
-
-    const sorted = [...rows].sort((a, b) =>
+function sortRiskRows(rows) {
+    return [...rows].sort((a, b) =>
         sortAscending
             ? a.overall_average_percentage - b.overall_average_percentage
             : b.overall_average_percentage - a.overall_average_percentage
     );
+}
+
+
+function renderRisk(rows) {
+    riskRows = rows;
+
+    const sorted = sortRiskRows(rows);
 
     const tbody = document.getElementById("risk-rows");
-    tbody.innerHTML = "";
+    tbody.replaceChildren();
 
     for (const s of sorted) {
         const tr = document.createElement("tr");
